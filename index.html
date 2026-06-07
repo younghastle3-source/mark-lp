@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MARK — 目的地は、人だ。</title>
+  <meta name="description" content="走ることより、会うことが好きな人たちのランコミュニティ。県北（大田原・那須・那須塩原）/ MARK">
+  <style>
+    :root {
+      --n: #1e2d3d;
+      --o: #e85d2b;
+      --w: #ffffff;
+      --s: #f7f5f2;
+      --m: #8a7f74;
+      --b: rgba(30,45,61,.1);
+      --font: "Noto Sans JP","Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic","游ゴシック","Meiryo",sans-serif;
+      --sp: clamp(4rem, 10vw, 8rem);
+      --px: clamp(1.5rem, 5vw, 3rem);
+      --mw: 720px;
+    }
+    *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
+      background: var(--w);
+      color: var(--n);
+      line-height: 1.9;
+      font-size: clamp(15px, 1.1vw, 17px);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .wrap { max-width: var(--mw); margin-inline: auto; padding-inline: var(--px); }
+    .eyebrow {
+      display: block;
+      font-size: .68rem; font-weight: 700;
+      letter-spacing: .28em; color: var(--o);
+      text-transform: uppercase; margin-bottom: 1.6rem;
+    }
+    .rule { width: 36px; height: 3px; background: var(--o); margin-bottom: 2rem; }
+    .rule--c { margin-inline: auto; }
+    .em { color: var(--o); }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .fade-ready { opacity: 0; transform: translateY(30px);
+                    transition: opacity .7s ease, transform .7s ease; }
+      .fade-ready.on { opacity: 1; transform: none; }
+    }
+
+    /* NAV */
+    .nav {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 200;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: .9rem var(--px);
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--b);
+    }
+    .nav-brand {
+      display: inline-flex; align-items: center;
+      font-size: 1.4rem; font-weight: 900; color: var(--n);
+      letter-spacing: -.01em; line-height: 1; text-decoration: none;
+    }
+    .nav-brand svg { height: 1.1em; width: auto; margin: 0 .03em; transform: translateY(-.05em); }
+    .nav-join {
+      display: inline-block;
+      background: var(--n); color: var(--w);
+      text-decoration: none;
+      padding: .42rem 1.15rem;
+      font-size: .76rem; font-weight: 700; letter-spacing: .06em;
+      border-radius: 1px; transition: background .18s;
+    }
+    .nav-join:hover { background: #2e4a62; }
+    .nav-join:focus-visible { outline: 2px solid var(--o); outline-offset: 2px; }
+
+    /* HERO */
+    #hero {
+      min-height: 100svh;
+      display: flex; align-items: center; justify-content: center;
+      text-align: center;
+      padding-block: calc(var(--sp) + 5rem) var(--sp);
+      padding-inline: var(--px);
+    }
+    .hero-inner {
+      display: flex; flex-direction: column;
+      align-items: center; gap: 2.4rem; max-width: 560px;
+    }
+    .wordmark {
+      display: inline-flex; align-items: center;
+      font-size: clamp(58px, 14vw, 108px);
+      font-weight: 900; color: var(--n);
+      line-height: 1; letter-spacing: -.01em; user-select: none;
+    }
+    .wordmark svg { height: .9em; width: auto; margin: 0 .04em; transform: translateY(-.04em); }
+    .hero-h1 {
+      font-size: clamp(1.9rem, 6vw, 3.2rem);
+      font-weight: 900; letter-spacing: .18em; line-height: 1.3;
+    }
+    .hero-sub {
+      font-size: clamp(.8rem, 1.8vw, .95rem);
+      color: var(--m); letter-spacing: .1em; line-height: 2.2;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--o); color: var(--w);
+      text-decoration: none;
+      padding: .95rem 2.6rem;
+      font-size: 1rem; font-weight: 700; letter-spacing: .08em;
+      border-radius: 1px;
+      transition: background .18s, transform .15s;
+    }
+    .btn:hover { background: #c9481a; transform: translateY(-2px); }
+    .btn:focus-visible { outline: 3px solid var(--o); outline-offset: 3px; }
+    .btn--lg { padding: 1.1rem 3rem; font-size: 1.05rem; }
+    .scroll-hint { font-size: .7rem; letter-spacing: .18em; color: var(--m); }
+
+    /* PHILOSOPHY */
+    #philosophy { background: var(--s); padding-block: var(--sp); }
+    .phil-text {
+      font-size: clamp(1.2rem, 3.2vw, 1.85rem);
+      font-weight: 700; line-height: 2.2;
+    }
+
+    /* INSIGHT */
+    #insight {
+      background: var(--n); color: var(--w);
+      padding-block: var(--sp); text-align: center;
+    }
+    .insight-text {
+      font-size: clamp(1.45rem, 4vw, 2.3rem);
+      font-weight: 900; line-height: 2.1; letter-spacing: .04em;
+    }
+
+    /* WHAT IS MARK */
+    #what { padding-block: var(--sp); }
+    .what-h2 {
+      font-size: clamp(1.2rem, 3vw, 1.75rem);
+      font-weight: 900; line-height: 1.75; margin-bottom: 2.5rem;
+    }
+    .what-list { list-style: none; display: flex; flex-direction: column; gap: 1.75rem; }
+    .what-item { display: flex; gap: 1.2rem; align-items: flex-start; }
+    .what-item svg { flex-shrink: 0; width: 2.1rem; margin-top: .1rem; }
+    .what-item-h { font-size: 1rem; font-weight: 700; margin-bottom: .2rem; }
+    .what-item-p { font-size: .875rem; color: #5e6e7e; line-height: 1.75; }
+    .what-quote {
+      margin-top: 3rem; padding: 1.7rem 1.8rem;
+      border-left: 3px solid var(--o); background: var(--s);
+      font-size: clamp(.95rem, 2.3vw, 1.25rem);
+      font-weight: 700; line-height: 2;
+    }
+
+    /* WHY JOIN */
+    #why { background: var(--s); padding-block: var(--sp); }
+    .why-h2 { font-size: clamp(1.2rem, 3vw, 1.75rem); font-weight: 900; margin-bottom: 2.5rem; }
+    .why-grid { display: grid; gap: 1.1rem; grid-template-columns: 1fr; }
+    @media (min-width: 560px) { .why-grid { grid-template-columns: repeat(3, 1fr); } }
+    .why-card {
+      background: var(--w); padding: 1.8rem 1.5rem;
+      border-radius: 1px; border-top: 3px solid var(--o);
+    }
+    .why-num { font-size: 2.4rem; font-weight: 900; color: var(--o); opacity: .18; line-height: 1; margin-bottom: .9rem; }
+    .why-title { font-size: .95rem; font-weight: 700; line-height: 1.6; margin-bottom: .5rem; }
+    .why-body  { font-size: .84rem; color: #5e6e7e; line-height: 1.75; }
+
+    /* LOCATION */
+    #location { padding-block: var(--sp); text-align: center; }
+    .loc-h2 {
+      font-size: clamp(1.2rem, 3vw, 1.75rem);
+      font-weight: 900; line-height: 1.7; margin-bottom: 2.25rem;
+    }
+    .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-bottom: 1.4rem; }
+    .chip {
+      display: inline-flex; align-items: center; gap: .45rem;
+      font-size: .88rem; font-weight: 700; letter-spacing: .06em;
+      padding: .45rem 1.35rem;
+      border: 1.5px solid var(--b); border-radius: 999px;
+    }
+    .chip-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--o); flex-shrink: 0; }
+    .loc-note { font-size: .76rem; color: var(--m); letter-spacing: .12em; }
+
+    /* FINAL CTA */
+    #cta {
+      background: var(--n); color: var(--w);
+      padding: clamp(5rem, 14vw, 10rem) var(--px);
+      text-align: center;
+    }
+    .cta-h2 {
+      font-size: clamp(1.45rem, 4vw, 2.4rem);
+      font-weight: 900; letter-spacing: .04em;
+      line-height: 1.85; margin-bottom: 2.5rem;
+    }
+    .cta-note { margin-top: 1.4rem; font-size: .78rem; color: rgba(255,255,255,.38); letter-spacing: .12em; }
+
+    /* FOOTER */
+    footer {
+      background: #111b26; padding: 1.7rem var(--px);
+      text-align: center; font-size: .7rem;
+      color: rgba(255,255,255,.25); letter-spacing: .12em;
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" aria-label="サイトナビゲーション">
+  <a href="#hero" class="nav-brand" aria-label="MARK トップへ">
+    M
+    <svg viewBox="0 0 86 116" fill="none" aria-hidden="true" focusable="false">
+      <path d="M43,4 C68,4 82,22 82,44 C82,70 62,90 43,112 C24,90 4,70 4,44 C4,22 18,4 43,4 Z" fill="#e85d2b"/>
+      <circle cx="43" cy="38" r="21" fill="rgba(255,255,255,.18)"/>
+      <circle cx="46" cy="21" r="7" fill="white"/>
+      <line x1="44" y1="28" x2="40" y2="50" stroke="white" stroke-width="5" stroke-linecap="round"/>
+      <line x1="42" y1="36" x2="31" y2="29" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="42" y1="36" x2="53" y2="43" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
+      <line x1="40" y1="50" x2="28" y2="66" stroke="white" stroke-width="4.5" stroke-linecap="round"/>
+      <line x1="40" y1="50" x2="53" y2="61" stroke="white" stroke-width="4.5" stroke-linecap="round"/>
+      <line x1="28" y1="66" x2="20" y2="61" stroke="white" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    RK
+  </a>
+  <a href="https://bit.ly/MARK-running" class="nav-join" target="_blank" rel="noopener">参加する</a>
+</nav>
+
+<main>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="wordmark" role="img" aria-label="MARK">
+      <span aria-hidden="true">M</span>
+      <svg viewBox="0 0 86 116" fill="none" aria-hidden="true" focusable="false">
+        <path d="M43,4 C68,4 82,22 82,44 C82,70 62,90 43,112 C24,90 4,70 4,44 C4,22 18,4 43,4 Z" fill="#e85d2b"/>
+        <circle cx="43" cy="38" r="23" fill="rgba(255,255,255,.15)"/>
+        <circle cx="47" cy="20" r="8.5" fill="white"/>
+        <line x1="45" y1="28" x2="40" y2="54" stroke="white" stroke-width="6" stroke-linecap="round"/>
+        <line x1="43" y1="37" x2="30" y2="29" stroke="white" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="43" y1="37" x2="56" y2="44" stroke="white" stroke-width="4.5" stroke-linecap="round"/>
+        <line x1="40" y1="54" x2="27" y2="73" stroke="white" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="40" y1="54" x2="55" y2="66" stroke="white" stroke-width="5.5" stroke-linecap="round"/>
+        <line x1="27" y1="73" x2="19" y2="67" stroke="white" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <span aria-hidden="true">RK</span>
+    </div>
+
+    <h1 class="hero-h1">目的地は、人だ。</h1>
+
+    <p class="hero-sub">
+      走ることより、会うことが好きな人たちのランコミュニティ。<br>
+      県北 / MARK
+    </p>
+
+    <a href="https://bit.ly/MARK-running" class="btn" target="_blank" rel="noopener">オープンチャットに参加する</a>
+    <p class="scroll-hint" aria-hidden="true">↓ scroll</p>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section id="philosophy">
+  <div class="wrap fade">
+    <span class="eyebrow">Philosophy</span>
+    <div class="rule"></div>
+    <p class="phil-text">
+      運動って、<br>
+      一人でやるものだと<br>
+      ずっと思ってた。<br><br>
+      でも一人だと続かない。<br>
+      誰かがいると、<span class="em">不思議と続く。</span><br><br>
+      「運動しに行く」じゃなくて<br>
+      「あの人に会いに行く」<br>
+      になった瞬間から変わるんだと思う。
+    </p>
+  </div>
+</section>
+
+<!-- INSIGHT -->
+<section id="insight">
+  <div class="wrap fade">
+    <p class="insight-text">
+      続かないのは、<br>
+      意志が弱いからじゃない。<br><br>
+      <span class="em">一人だったから。</span><br><br>
+      それだけだと思う。
+    </p>
+  </div>
+</section>
+
+<!-- WHAT IS MARK -->
+<section id="what">
+  <div class="wrap fade">
+    <span class="eyebrow">What is MARK</span>
+    <div class="rule"></div>
+    <h2 class="what-h2">
+      ランニングクラブって名前だけど、<br>
+      別に走れなくてもいい。
+    </h2>
+    <ul class="what-list" role="list">
+      <li class="what-item">
+        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <circle cx="22" cy="6" r="4" fill="#e85d2b"/>
+          <path d="M19 10L13 20L7 18M19 10L23 21L17 31M13 20L9.5 31" stroke="#1e2d3d" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <div>
+          <p class="what-item-h">ランニング</p>
+          <p class="what-item-p">一緒に走るのが基本。でもペースは自由。誰かを追いかけなくていい。</p>
+        </div>
+      </li>
+      <li class="what-item">
+        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <rect x="2" y="14.5" width="6" height="7" rx="1.5" fill="#e85d2b"/>
+          <rect x="28" y="14.5" width="6" height="7" rx="1.5" fill="#e85d2b"/>
+          <rect x="8" y="12" width="4" height="12" rx="1" fill="#1e2d3d"/>
+          <rect x="24" y="12" width="4" height="12" rx="1" fill="#1e2d3d"/>
+          <rect x="12" y="15" width="12" height="6" rx="1" fill="#1e2d3d"/>
+        </svg>
+        <div>
+          <p class="what-item-h">筋トレ・ウォーキング</p>
+          <p class="what-item-p">運動の種目は問わない。その日の体調に合わせて選べばいい。</p>
+        </div>
+      </li>
+      <li class="what-item">
+        <svg viewBox="0 0 36 36" fill="none" aria-hidden="true">
+          <circle cx="12" cy="9" r="4.5" fill="#e85d2b"/>
+          <circle cx="25" cy="9" r="4.5" fill="#1e2d3d"/>
+          <path d="M3 33C3 24 7 19 12 19s9 5 9 14" stroke="#e85d2b" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+          <path d="M16 33C16 24 20 19 25 19s9 5 9 14" stroke="#1e2d3d" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        </svg>
+        <div>
+          <p class="what-item-h">ただ、一緒に外にいる</p>
+          <p class="what-item-p">それだけでもいい。会うことが目的で来てくれる人を、歓迎する。</p>
+        </div>
+      </li>
+    </ul>
+    <blockquote class="what-quote">
+      「あの人に会いたい」が先に来るようになった瞬間、<br>
+      不思議と走れるようになった。<br><br>
+      種目より、<span class="em">誰とやるか</span>が大事。
+    </blockquote>
+  </div>
+</section>
+
+<!-- WHY JOIN -->
+<section id="why">
+  <div class="wrap fade">
+    <span class="eyebrow">Why MARK</span>
+    <div class="rule"></div>
+    <h2 class="why-h2">MARKに来る、3つの理由</h2>
+    <div class="why-grid">
+      <article class="why-card">
+        <p class="why-num" aria-hidden="true">01</p>
+        <h3 class="why-title">人と会う理由ができる</h3>
+        <p class="why-body">「今日も行こう」と思える理由が、タイムではなく人になる。</p>
+      </article>
+      <article class="why-card">
+        <p class="why-num" aria-hidden="true">02</p>
+        <h3 class="why-title">運動が続く環境ができる</h3>
+        <p class="why-body">一人だと3日で終わる運動が、誰かがいると3ヶ月続く。意志の話ではなく、環境の話。</p>
+      </article>
+      <article class="why-card">
+        <p class="why-num" aria-hidden="true">03</p>
+        <h3 class="why-title">「来てよかった」が得られる</h3>
+        <p class="why-body">タイムを縮めたいわけじゃない。走り終わったあとのその感覚が、全て。</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location">
+  <div class="wrap fade" style="text-align:center">
+    <span class="eyebrow" style="display:block">Location</span>
+    <div class="rule rule--c"></div>
+    <h2 class="loc-h2">県北に、<br>走る理由をつくりたい。</h2>
+    <div class="chips">
+      <span class="chip"><span class="chip-dot"></span>大田原</span>
+      <span class="chip"><span class="chip-dot"></span>那須</span>
+      <span class="chip"><span class="chip-dot"></span>那須塩原</span>
+    </div>
+    <p class="loc-note">栃木県北エリアを拠点に活動中</p>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section id="cta" aria-labelledby="cta-heading">
+  <h2 id="cta-heading" class="cta-h2">
+    続かなかった理由が、<br>
+    一人だったなら——<br>
+    もう解決できる。
+  </h2>
+  <a href="https://bit.ly/MARK-running" class="btn btn--lg" target="_blank" rel="noopener">オープンチャットに参加する</a>
+  <p class="cta-note">LINE オープンチャット · 無料 · 県北エリア</p>
+</section>
+
+</main>
+
+<footer>
+  <p>© 2026 MARK — 県北 / 大田原・那須・那須塩原</p>
+</footer>
+
+<script>
+(function(){
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); }
+    });
+  },{threshold:0.12});
+  document.querySelectorAll('.fade').forEach(function(el){
+    el.classList.add('fade-ready');
+    io.observe(el);
+  });
+})();
+</script>
+</body>
+</html>
